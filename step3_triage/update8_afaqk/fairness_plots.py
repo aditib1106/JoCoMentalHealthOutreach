@@ -80,9 +80,6 @@ def scatter(df, ycol, title, ylabel, path):
         if len(sub):
             ax.scatter(sub.precision_at_100, sub[ycol], c=c, marker=m,
                        s=50, alpha=0.75, label=lbl)
-    for _, r in plot_df.iterrows():
-        ax.annotate(f"mg{int(r.model_group_id)}", (r.precision_at_100, r[ycol]),
-                    textcoords='offset points', xytext=(4, 3), fontsize=6)
     ax.axhline(1.0, ls='--', c='k', lw=1)
     ax.set_xlabel(f'precision@100 (validation list {EVAL_DATE})')
     ax.set_ylabel(ylabel)
