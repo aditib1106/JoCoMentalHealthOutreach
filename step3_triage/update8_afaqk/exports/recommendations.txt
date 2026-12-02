@@ -1,0 +1,64 @@
+Update 8 — Model Fairness Recommendations
+==================================================
+Validation date: 2018-06-01  |  Threshold: top-100
+
+Pareto-optimal models (maximize precision@100 AND minimize
+distance from TPR/FDR disparity = 1.0, i.e. closest to parity)
+
+--- TPR disparity, Black vs White ---
+  mg31 (LR)                       prec@100=0.700  disparity=0.931  (dist from parity: 0.069)
+  mg41 (LR)                       prec@100=0.690  disparity=1.027  (dist from parity: 0.027)
+  mg30 (LR)                       prec@100=0.670  disparity=0.986  (dist from parity: 0.014)
+  mg42 (LR)                       prec@100=0.670  disparity=0.986  (dist from parity: 0.014)
+  mg43 (LR)                       prec@100=0.670  disparity=0.986  (dist from parity: 0.014)
+  mg483 (RF)                      prec@100=0.540  disparity=0.997  (dist from parity: 0.003)
+
+--- TPR disparity, Female vs Male ---
+  mg31 (LR)                       prec@100=0.700  disparity=1.158  (dist from parity: 0.158)
+  mg41 (LR)                       prec@100=0.690  disparity=0.891  (dist from parity: 0.109)
+  mg724 (RF)                      prec@100=0.610  disparity=0.898  (dist from parity: 0.102)
+  mg334 (RF)                      prec@100=0.600  disparity=0.999  (dist from parity: 0.001)
+  mg510 (RF)                      prec@100=0.600  disparity=0.999  (dist from parity: 0.001)
+  mg714 (RF)                      prec@100=0.600  disparity=0.999  (dist from parity: 0.001)
+
+--- FDR disparity, Black vs White ---
+  mg31 (LR)                       prec@100=0.700  disparity=0.615  (dist from parity: 0.385)
+  mg41 (LR)                       prec@100=0.690  disparity=0.682  (dist from parity: 0.318)
+  mg40 (LR)                       prec@100=0.640  disparity=0.709  (dist from parity: 0.291)
+  mg515 (RF)                      prec@100=0.610  disparity=0.888  (dist from parity: 0.112)
+  mg725 (RF)                      prec@100=0.600  disparity=0.940  (dist from parity: 0.060)
+  mg485 (RF)                      prec@100=0.580  disparity=0.941  (dist from parity: 0.059)
+  mg743 (RF)                      prec@100=0.560  disparity=0.947  (dist from parity: 0.053)
+  mg647 (RF)                      prec@100=0.560  disparity=0.947  (dist from parity: 0.053)
+  mg643 (RF)                      prec@100=0.540  disparity=1.045  (dist from parity: 0.045)
+  mg520 (RF)                      prec@100=0.530  disparity=1.023  (dist from parity: 0.023)
+  mg518 (RF)                      prec@100=0.520  disparity=0.984  (dist from parity: 0.016)
+  mg359 (RF)                      prec@100=0.500  disparity=1.000  (dist from parity: 0.000)
+
+--- FDR disparity, Female vs Male ---
+  mg31 (LR)                       prec@100=0.700  disparity=1.175  (dist from parity: 0.175)
+  mg41 (LR)                       prec@100=0.690  disparity=1.106  (dist from parity: 0.106)
+  mg39 (LR)                       prec@100=0.650  disparity=0.938  (dist from parity: 0.062)
+  mg515 (RF)                      prec@100=0.610  disparity=0.944  (dist from parity: 0.056)
+  mg725 (RF)                      prec@100=0.600  disparity=1.023  (dist from parity: 0.023)
+  mg728 (RF)                      prec@100=0.560  disparity=0.985  (dist from parity: 0.015)
+  mg96 (DT)                       prec@100=0.558  disparity=1.010  (dist from parity: 0.010)
+  mg364 (RF)                      prec@100=0.550  disparity=0.995  (dist from parity: 0.005)
+  mg734 (RF)                      prec@100=0.540  disparity=1.005  (dist from parity: 0.005)
+  mg107 (DT)                      prec@100=0.443  disparity=1.000  (dist from parity: 0.000)
+
+PRIMARY RECOMMENDATION (TPR parity, Black vs White)
+--------------------------------------------------
+  Best precision:         mg31 (LR)
+    prec@100=0.700, TPR disparity=0.931
+
+  Best TPR parity:        mg483 (RF)
+    prec@100=0.540, TPR disparity=0.997
+
+  Best balance (recommended): mg30 (LR)
+    prec@100=0.670, TPR disparity=0.986
+
+Note: TPR (recall) parity is the primary fairness metric for this
+project because the intervention is assistive (outreach services)
+and the flagged population is small (<10% of cohort). Under the
+course fairness tree this points to Recall Parity as the goal.
