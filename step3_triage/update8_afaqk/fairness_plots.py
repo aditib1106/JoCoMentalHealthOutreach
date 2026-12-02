@@ -16,7 +16,7 @@ from sqlalchemy import text
 from sqlalchemy.engine.url import URL
 from triage.util.db import create_engine
 
-MODEL_COMMENTS = ('jail_mh2_update7_rf_afaqk', 'jail_mh2_update8_team')
+MODEL_COMMENTS = ('jail_mh2_update7_rf_afaqk', 'jail_mh2_update8_team', 'jail_mh2_update8_rf3500')
 EVAL_DATE = '2018-06-01'
 THRESHOLD = '100_abs'
 OUT_DIR = '/class/groups/jail_mh2/step3_triage/update8_afaqk/exports'
