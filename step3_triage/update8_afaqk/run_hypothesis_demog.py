@@ -1,4 +1,4 @@
-"""Update 8 hypothesis test: add race + sex as features, top-2 recipes only.
+"""Update 8 hypothesis test: adding race + sex as features, top-2 recipes only.
 
 Trains exactly 2 recipes (LR mg41, RF mg712) x 30 splits = 60 models so we
 can measure how including protected attributes as features shifts precision

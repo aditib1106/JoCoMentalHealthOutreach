@@ -1,10 +1,13 @@
-"""Four fairness-vs-performance scatter plots combining RF extremes + team LR/DT runs.
+"""Four fairness-vs-performance scatter plots for Update 8.
 
-Reads test_results.aequitas for two model_comments:
-  - jail_mh2_update7_rf_afaqk  (RF extremes: 11 groups)
-  - jail_mh2_update8_team       (LR + DT + baselines: 131 groups)
-Plots TPR and FDR disparity against precision@100 for Black/White and
-Female/Male on the final validation list. y=1 is parity.
+Reads test_results.aequitas for the Update 8 model_comments:
+  - jail_mh2_update8_team            (LR + DT + baselines + some RF groups)
+  - jail_mh2_update8_rf3500          (RF sweep; contains both 3500-est and 500-est groups)
+  - jail_mh2_update8_hypothesis_demog (LR and RF with race+sex as features, mg752/mg754)
+Excludes any RandomForest model_group with n_estimators > 500 so the scatter
+reflects the finalized 500-estimator RF grid, not the exploratory 3500/5000-est
+extremes. Plots TPR and FDR disparity against precision@100 for Black/White
+and Female/Male on the final validation list. y=1 is parity.
 """
 import os
 import yaml
@@ -16,7 +19,10 @@ from sqlalchemy import text
 from sqlalchemy.engine.url import URL
 from triage.util.db import create_engine
 
-MODEL_COMMENTS = ('jail_mh2_update7_rf_afaqk', 'jail_mh2_update8_team', 'jail_mh2_update8_rf3500')
+MODEL_COMMENTS = ('jail_mh2_update8_team',
+                  'jail_mh2_update8_rf3500',
+                  'jail_mh2_update8_hypothesis_demog')
+MAX_RF_ESTIMATORS = 500
 EVAL_DATE = '2018-06-01'
 THRESHOLD = '100_abs'
 OUT_DIR = '/class/groups/jail_mh2/step3_triage/update8_afaqk/exports'
@@ -36,6 +42,9 @@ def get_engine():
 def load(engine, attribute_name, attribute_value):
     # A model_group may have been trained multiple times (e.g. baselines retrained
     # during bias audit run) -- take the newest (highest model_id) per group.
+    # For Random Forests, keep only those with n_estimators <= MAX_RF_ESTIMATORS;
+    # the 3500- and 5000-est RFs were exploratory and are not part of the finalized
+    # Update 8 model set used for fairness analysis.
     q = text("""
         SELECT DISTINCT ON (m.model_group_id)
                m.model_group_id,
@@ -45,6 +54,7 @@ def load(engine, attribute_name, attribute_value):
                e.stochastic_value AS precision_at_100
         FROM test_results.aequitas a
         JOIN triage_metadata.models m ON m.model_id = a.model_id
+        JOIN triage_metadata.model_groups mg ON mg.model_group_id = m.model_group_id
         JOIN test_results.evaluations e
              ON e.model_id = a.model_id
             AND e.metric = 'precision@' AND e.parameter = :thr
@@ -54,11 +64,14 @@ def load(engine, attribute_name, attribute_value):
           AND a.parameter = :thr
           AND a.attribute_name = :attr
           AND a.attribute_value = :val
+          AND (mg.model_type != 'sklearn.ensemble.RandomForestClassifier'
+               OR (mg.hyperparameters->>'n_estimators')::int <= :max_rf_est)
         ORDER BY m.model_group_id, m.model_id DESC
     """)
     return pd.read_sql(q, engine, params={
         'mc': list(MODEL_COMMENTS), 'thr': THRESHOLD, 'eval_date': EVAL_DATE,
-        'attr': attribute_name, 'val': attribute_value})
+        'attr': attribute_name, 'val': attribute_value,
+        'max_rf_est': MAX_RF_ESTIMATORS})
 
 
 def scatter(df, ycol, title, ylabel, path):

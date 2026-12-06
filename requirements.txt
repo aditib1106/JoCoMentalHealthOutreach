@@ -1,0 +1,28 @@
+# Jail MH 2 — Update 8 pinned environment
+# Verified against /class/afaqk/.pyenv/versions/mlpolicyclass (Python 3.10.12),
+# the env used for all Update 8 triage runs, significance tests, fairness
+# plots, and feature-importance exports.
+
+# Triage ML pipeline (DSaPP)
+triage==6.0.0
+aequitas==1.0.0
+
+# Core scientific stack
+numpy==1.26.0
+pandas==2.0.3
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.6.0
+
+# Database access
+SQLAlchemy==2.0.0
+psycopg2-binary==2.9.3
+sqlalchemy-postgres-copy==0.5.0
+
+# Plotting
+matplotlib==3.8.1
+seaborn==0.13.2
+
+# Config + utilities
+PyYAML==6.0.2
+python-dateutil==2.9.0.post0
